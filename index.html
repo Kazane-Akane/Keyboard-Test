@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Keyboard Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="status-display">
+        <div id="display">SYSTEM ONLINE: READY</div>
+        <div class="controls">
+            <div class="switch-wrapper">
+                <svg style="width:18px;height:18px;fill:currentColor" viewBox="0 0 24 24"><path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16.02C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/></svg>
+                <input type="checkbox" id="sound-toggle" class="toggle-switch" checked>
+            </div>
+            <button class="icon-btn" onclick="clearLog()">
+                <svg viewBox="0 0 24 24"><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="keyboard-wrapper">
+        <div class="column">
+            <div class="row">
+                <div class="key" data-code="Escape"><span>Esc</span></div>
+                <div class="spacer-h"></div>
+                <div class="key" data-code="F1"><span>F1</span></div><div class="key" data-code="F2"><span>F2</span></div><div class="key" data-code="F3"><span>F3</span></div><div class="key" data-code="F4"><span>F4</span></div>
+                <div class="small-spacer"></div>
+                <div class="key" data-code="F5"><span>F5</span></div><div class="key" data-code="F6"><span>F6</span></div><div class="key" data-code="F7"><span>F7</span></div><div class="key" data-code="F8"><span>F8</span></div>
+                <div class="small-spacer"></div>
+                <div class="key" data-code="F9"><span>F9</span></div><div class="key" data-code="F10"><span>F10</span></div><div class="key" data-code="F11"><span>F11</span></div><div class="key" data-code="F12"><span>F12</span></div>
+            </div>
+            <div class="row">
+                <div class="key" data-code="Backquote"><span>~</span></div>
+                <div class="key" data-code="Digit1"><span>1</span></div><div class="key" data-code="Digit2"><span>2</span></div><div class="key" data-code="Digit3"><span>3</span></div><div class="key" data-code="Digit4"><span>4</span></div><div class="key" data-code="Digit5"><span>5</span></div><div class="key" data-code="Digit6"><span>6</span></div><div class="key" data-code="Digit7"><span>7</span></div><div class="key" data-code="Digit8"><span>8</span></div><div class="key" data-code="Digit9"><span>9</span></div><div class="key" data-code="Digit0"><span>0</span></div><div class="key" data-code="Minus"><span>-</span></div><div class="key" data-code="Equal"><span>=</span></div>
+                <div class="key w-2-25" data-code="Backspace"><span>Backspace</span></div>
+            </div>
+            <div class="row">
+                <div class="key w-1-5" data-code="Tab"><span>Tab</span></div>
+                <div class="key" data-code="KeyQ"><span>Q</span></div><div class="key" data-code="KeyW"><span>W</span></div><div class="key" data-code="KeyE"><span>E</span></div><div class="key" data-code="KeyR"><span>R</span></div><div class="key" data-code="KeyT"><span>T</span></div><div class="key" data-code="KeyY"><span>Y</span></div><div class="key" data-code="KeyU"><span>U</span></div><div class="key" data-code="KeyI"><span>I</span></div><div class="key" data-code="KeyO"><span>O</span></div><div class="key" data-code="KeyP"><span>P</span></div><div class="key" data-code="BracketLeft"><span>[</span></div><div class="key" data-code="BracketRight"><span>]</span></div>
+                <div class="key w-1-5" data-code="Backslash"><span>\</span></div>
+            </div>
+            <div class="row">
+                <div class="key w-1-75" data-code="CapsLock"><span>Caps</span></div>
+                <div class="key" data-code="KeyA"><span>A</span></div><div class="key" data-code="KeyS"><span>S</span></div><div class="key" data-code="KeyD"><span>D</span></div><div class="key" data-code="KeyF"><span>F</span></div><div class="key" data-code="KeyG"><span>G</span></div><div class="key" data-code="KeyH"><span>H</span></div><div class="key" data-code="KeyJ"><span>J</span></div><div class="key" data-code="KeyK"><span>K</span></div><div class="key" data-code="KeyL"><span>L</span></div><div class="key" data-code="Semicolon"><span>;</span></div><div class="key" data-code="Quote"><span>'</span></div>
+                <div class="key w-2-25" data-code="Enter"><span>Enter</span></div>
+            </div>
+            <div class="row">
+                <div class="key w-2-75" data-code="ShiftLeft"><span>Shift</span></div>
+                <div class="key" data-code="KeyZ"><span>Z</span></div><div class="key" data-code="KeyX"><span>X</span></div><div class="key" data-code="KeyC"><span>C</span></div><div class="key" data-code="KeyV"><span>V</span></div><div class="key" data-code="KeyB"><span>B</span></div><div class="key" data-code="KeyN"><span>N</span></div><div class="key" data-code="KeyM"><span>M</span></div><div class="key" data-code="Comma"><span>,</span></div><div class="key" data-code="Period"><span>.</span></div><div class="key" data-code="Slash"><span>/</span></div>
+                <div class="key w-2-75" data-code="ShiftRight"><span>Shift</span></div>
+            </div>
+            <div class="row">
+                <div class="key w-1-25" data-code="ControlLeft"><span>Ctrl</span></div><div class="key w-1-25" data-code="MetaLeft"><span>Win</span></div><div class="key w-1-25" data-code="AltLeft"><span>Alt</span></div>
+                <div class="key w-6-25" data-code="Space"><span>Space</span></div>
+                <div class="key w-1-25" data-code="AltRight"><span>Alt</span></div><div class="key w-1-25" data-code="MetaRight"><span>Win</span></div><div class="key w-1-25" data-code="ContextMenu"><span>Menu</span></div><div class="key w-1-25" data-code="ControlRight"><span>Ctrl</span></div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="row"><div class="key" data-code="PrintScreen"><span>PrtSc</span></div><div class="key" data-code="ScrollLock"><span>ScLk</span></div><div class="key" data-code="Pause"><span>Pause</span></div></div>
+            <div class="row"><div class="key" data-code="Insert"><span>Ins</span></div><div class="key" data-code="Home"><span>Home</span></div><div class="key" data-code="PageUp"><span>PgUp</span></div></div>
+            <div class="row"><div class="key" data-code="Delete"><span>Del</span></div><div class="key" data-code="End"><span>End</span></div><div class="key" data-code="PageDown"><span>PgDn</span></div></div>
+            <div class="row hidden-row"><div class="key"></div></div>
+            <div class="row" style="justify-content: center;"><div class="key" data-code="ArrowUp"><span>▲</span></div></div>
+            <div class="row"><div class="key" data-code="ArrowLeft"><span>◄</span></div><div class="key" data-code="ArrowDown"><span>▼</span></div><div class="key" data-code="ArrowRight"><span>►</span></div></div>
+        </div>
+
+        <div class="column">
+            <div class="row">
+                <div class="indicator-container">
+                    <div class="led-item"><div class="led" id="led-num"></div><div class="led-label">Num</div></div>
+                    <div class="led-item"><div class="led" id="led-caps"></div><div class="led-label">Caps</div></div>
+                    <div class="led-item"><div class="led" id="led-scroll"></div><div class="led-label">Scrl</div></div>
+                </div>
+            </div>
+            <div class="row"><div class="key" data-code="NumLock"><span>Num</span></div><div class="key" data-code="NumpadDivide"><span>/</span></div><div class="key" data-code="NumpadMultiply"><span>*</span></div><div class="key" data-code="NumpadSubtract"><span>-</span></div></div>
+            <div class="row"><div class="key" data-code="Numpad7"><span>7</span></div><div class="key" data-code="Numpad8"><span>8</span></div><div class="key" data-code="Numpad9"><span>9</span></div><div class="key h-2-0" data-code="NumpadAdd"><span>+</span></div></div>
+            <div class="row"><div class="key" data-code="Numpad4"><span>4</span></div><div class="key" data-code="Numpad5"><span>5</span></div><div class="key" data-code="Numpad6"><span>6</span></div></div>
+            <div class="row"><div class="key" data-code="Numpad1"><span>1</span></div><div class="key" data-code="Numpad2"><span>2</span></div><div class="key" data-code="Numpad3"><span>3</span></div><div class="key h-2-0" data-code="NumpadEnter"><span>Ent</span></div></div>
+            <div class="row"><div class="key w-2-0" data-code="Numpad0"><span>0</span></div><div class="key" data-code="NumpadDecimal"><span>.</span></div></div>
+        </div>
+    </div>
+
+    <div class="log-container">
+        <div class="log-header">
+            <div class="log-row-grid" style="font-size: 12px; color: #5c6370; font-weight: bold; text-transform: uppercase;">
+                <span>State</span><span>Key</span><span>Code</span><span>VK (Hex)</span><span>Scan</span><span>Flags</span><span>Interval</span>
+            </div>
+        </div>
+        <div class="log-list" id="log-list"></div>
+    </div>
+
+    <div class="footer-signature">
+        <div class="signature-text">
+            DEVELOPED By <b>美夜赤月</b> & <b>Google-Gemini</b>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
